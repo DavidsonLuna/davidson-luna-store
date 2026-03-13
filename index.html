@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Davidson Luna — Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0908;
+  --bg2: #111009;
+  --surface: #161410;
+  --surface2: #1e1b17;
+  --border: #2a251f;
+  --gold: #c9a84c;
+  --gold-light: #e4c97e;
+  --gold-dim: #7a6330;
+  --cream: #f5efe6;
+  --cream2: #d4c9b8;
+  --text: #e8e0d4;
+  --text2: #a09688;
+  --text3: #5c5448;
+  --accent: #c9a84c;
+  --red: #c0392b;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-ui: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --r: 4px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ══ SCROLLBAR ══ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+/* ══ NAV ══ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  height: 72px;
+  background: rgba(10,9,8,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+  transition: var(--transition);
+}
+nav.scrolled { height: 60px; border-bottom-color: rgba(201,168,76,0.2); }
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--cream);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text2);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+.nav-right { display: flex; align-items: center; gap: 20px; }
+
+.cart-btn {
+  position: relative;
+  background: none; border: 1px solid var(--border);
+  color: var(--text); cursor: pointer;
+  padding: 8px 20px 8px 16px;
+  font-family: var(--font-ui);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  border-radius: var(--r);
+  display: flex; align-items: center; gap: 10px;
+  transition: all var(--transition);
+}
+.cart-btn:hover { border-color: var(--gold); color: var(--gold); }
+.cart-count {
+  background: var(--gold);
+  color: var(--bg);
+  font-size: 10px; font-weight: 700;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s;
+}
+.cart-count.bump { animation: bump 0.3s ease; }
+@keyframes bump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.4)} }
+
+/* ══ HERO ══ */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 48px 80px 80px;
+  position: relative; z-index: 2;
+}
+
+.hero-tag {
+  font-family: var(--font-ui);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-tag::before {
+  content: '';
+  display: block; width: 40px; height: 1px;
+  background: var(--gold);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 5.5vw, 84px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--cream);
+  margin-bottom: 32px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+.hero-title strong {
+  font-weight: 600;
+  display: block;
+}
+
+.hero-desc {
+  font-size: 15px; line-height: 1.7;
+  color: var(--text2);
+  max-width: 400px;
+  margin-bottom: 48px;
+}
+
+.hero-stats {
+  display: flex; gap: 40px; margin-bottom: 48px;
+}
+.stat-item { }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 32px; font-weight: 600;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.stat-label {
+  font-family: var(--font-ui);
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text3);
+  margin-top: 4px;
+}
+
+.hero-cta {
+  display: flex; gap: 16px; align-items: center;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--bg);
+  border: none; cursor: pointer;
+  padding: 14px 32px;
+  font-family: var(--font-ui);
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  border-radius: var(--r);
+  transition: all var(--transition);
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--text2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  padding: 14px 32px;
+  font-family: var(--font-ui);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  border-radius: var(--r);
+  transition: all var(--transition);
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+.hero-mosaic {
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 2px;
+}
+.hero-mosaic-img {
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s ease;
+  overflow: hidden;
+  position: relative;
+}
+.hero-mosaic-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(10,9,8,0.2), rgba(10,9,8,0.4));
+}
+.hero-mosaic-img:hover { transform: scale(1.02); }
+.hero-mosaic-img.tall { grid-row: span 2; }
+
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, var(--bg) 0%, transparent 30%);
+  z-index: 1; pointer-events: none;
+}
+
+/* ══ SECTION HEADER ══ */
+.section-header {
+  text-align: center;
+  padding: 80px 48px 48px;
+}
+.section-tag {
+  font-family: var(--font-ui);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold);
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  margin-bottom: 20px;
+}
+.section-tag::before, .section-tag::after {
+  content: '';
+  display: block; width: 32px; height: 1px;
+  background: var(--gold-dim);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4vw, 64px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--cream);
+}
+.section-title em { font-style: italic; color: var(--gold-light); }
+.section-desc {
+  max-width: 560px; margin: 16px auto 0;
+  font-size: 15px; line-height: 1.7;
+  color: var(--text2);
+}
+
+/* ══ PRINTS SECTION ══ */
+#prints { padding: 0 48px 80px; }
+
+.prints-filter {
+  display: flex; gap: 8px; justify-content: center;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text3);
+  padding: 8px 20px;
+  font-family: var(--font-ui);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--gold);
+  color: var(--bg);
+  border-color: var(--gold);
+}
+
+.prints-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2px;
+}
+
+.print-card {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--surface);
+}
+.print-card.portrait { aspect-ratio: 3/4; }
+.print-card.wide { grid-column: span 2; aspect-ratio: 16/7; }
+
+.print-card-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+.print-card-img.placeholder {
+  background-size: cover;
+  background-position: center;
+}
+
+.print-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,9,8,0.9) 0%, rgba(10,9,8,0.2) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--transition);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 28px;
+}
+.print-card:hover .print-card-overlay { opacity: 1; }
+.print-card:hover .print-card-img { transform: scale(1.04); }
+
+.print-card-badge {
+  position: absolute; top: 16px; left: 16px;
+  font-family: var(--font-ui);
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  background: var(--gold);
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.print-card-title {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+.print-card-meta {
+  font-family: var(--font-ui);
+  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 16px;
+}
+.print-card-price {
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 600;
+  color: var(--gold-light);
+}
+.print-card-price span {
+  font-size: 14px; font-weight: 300;
+  color: var(--text2);
+}
+
+.print-card-actions {
+  display: flex; gap: 8px; margin-top: 12px;
+}
+.btn-sm {
+  padding: 9px 18px;
+  font-family: var(--font-ui);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+}
+.btn-sm-gold { background: var(--gold); color: var(--bg); }
+.btn-sm-gold:hover { background: var(--gold-light); }
+.btn-sm-ghost { background: rgba(255,255,255,0.08); color: var(--cream); border: 1px solid rgba(255,255,255,0.15); }
+.btn-sm-ghost:hover { background: rgba(255,255,255,0.14); }
+
+/* ══ PRESETS SECTION ══ */
+#presets {
+  padding: 80px 48px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.presets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.preset-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+.preset-card:hover {
+  border-color: var(--gold-dim);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.5);
+}
+.preset-card.featured {
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 0 1px var(--gold-dim);
+}
+.preset-featured-badge {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--gold);
+  color: var(--bg);
+  font-family: var(--font-ui);
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 2px;
+  z-index: 2;
+}
+
+.preset-preview {
+  height: 200px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; overflow: hidden;
+}
+.preset-img {
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease;
+}
+.preset-card:hover .preset-img { transform: scale(1.05); }
+
+.preset-body { padding: 24px; }
+.preset-name {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+.preset-desc {
+  font-size: 13px; line-height: 1.6;
+  color: var(--text2);
+  margin-bottom: 20px;
+}
+.preset-tags {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.preset-tag {
+  font-family: var(--font-ui);
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text3);
+  border: 1px solid var(--border);
+  padding: 3px 8px; border-radius: 2px;
+}
+.preset-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.preset-price {
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 600;
+  color: var(--gold-light);
+}
+.preset-price-note {
+  font-size: 11px; color: var(--text3);
+  margin-top: 2px;
+}
+
+/* ══ LICENSING SECTION ══ */
+#licensing {
+  padding: 80px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.licensing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.license-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 36px 28px;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.license-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--border);
+  transition: background var(--transition);
+}
+.license-card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
+.license-card:hover::before { background: var(--gold); }
+.license-card.popular { border-color: var(--gold-dim); }
+.license-card.popular::before { background: var(--gold); }
+.license-popular-badge {
+  position: absolute; top: 20px; right: 20px;
+  font-family: var(--font-ui);
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  padding: 3px 9px; border-radius: 2px;
+}
+.license-icon {
+  font-size: 28px; margin-bottom: 20px;
+}
+.license-name {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+.license-use {
+  font-family: var(--font-ui);
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 20px;
+}
+.license-price {
+  font-family: var(--font-display);
+  font-size: 40px; font-weight: 600;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+  line-height: 1;
+}
+.license-price-note {
+  font-size: 12px; color: var(--text3);
+  margin-bottom: 24px;
+}
+.license-features {
+  list-style: none;
+  margin-bottom: 28px;
+}
+.license-features li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; line-height: 1.5;
+  color: var(--text2);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.license-features li::before {
+  content: '✓';
+  color: var(--gold);
+  font-weight: 700; font-size: 12px;
+  flex-shrink: 0; margin-top: 1px;
+}
+
+/* ══ ABOUT SECTION ══ */
+#about {
+  padding: 80px 48px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.about-img-wrap {
+  position: relative;
+}
+.about-img {
+  width: 100%; aspect-ratio: 4/5;
+  background-size: cover; background-position: center;
+  border-radius: 4px;
+}
+.about-img-accent {
+  position: absolute;
+  bottom: -24px; left: -24px;
+  width: 200px; height: 200px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 4px;
+  z-index: -1;
+}
+.about-stats-float {
+  position: absolute;
+  bottom: 32px; right: -24px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 20px 28px;
+  border-radius: 4px;
+}
+.about-content {
+  display: flex; flex-direction: column; justify-content: center;
+}
+.about-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 3.5vw, 52px);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+.about-title em { font-style: italic; color: var(--gold-light); }
+.about-text {
+  font-size: 15px; line-height: 1.8;
+  color: var(--text2);
+  margin-bottom: 20px;
+}
+
+/* ══ MODAL ══ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(10,9,8,0.92);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 100%; max-width: 900px;
+  max-height: 90vh;
+  overflow: auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  transform: translateY(20px);
+  transition: transform 0.3s;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+
+.modal-img {
+  background-size: cover; background-position: center;
+  min-height: 400px;
+  position: relative;
+}
+.modal-img-count {
+  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px;
+}
+.modal-img-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  cursor: pointer; transition: background 0.2s;
+}
+.modal-img-dot.active { background: var(--gold); }
+
+.modal-body { padding: 40px; overflow-y: auto; }
+.modal-close {
+  position: absolute; top: 20px; right: 20px;
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); width: 36px; height: 36px;
+  border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; transition: all var(--transition);
+  z-index: 1;
+}
+.modal-close:hover { border-color: var(--gold); color: var(--gold); }
+.modal { position: relative; }
+
+.modal-tag {
+  font-family: var(--font-ui);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 36px; font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 8px;
+  line-height: 1.15;
+}
+.modal-subtitle {
+  font-size: 13px; color: var(--text3);
+  margin-bottom: 24px;
+  font-family: var(--font-ui);
+  letter-spacing: 0.1em;
+}
+
+.modal-sizes {
+  margin-bottom: 24px;
+}
+.modal-sizes-label {
+  font-family: var(--font-ui);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text2); margin-bottom: 10px;
+}
+.modal-sizes-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.size-option {
+  border: 1px solid var(--border);
+  background: none;
+  padding: 10px 8px;
+  cursor: pointer;
+  border-radius: var(--r);
+  transition: all 0.2s;
+  text-align: center;
+}
+.size-option:hover { border-color: var(--gold-dim); }
+.size-option.selected { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+.size-name { font-family: var(--font-ui); font-size: 10px; font-weight: 600; color: var(--text); display: block; }
+.size-dim { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.size-price { font-family: var(--font-display); font-size: 16px; color: var(--gold-light); font-weight: 600; }
+
+.modal-finish-label {
+  font-family: var(--font-ui);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text2); margin: 20px 0 10px;
+}
+.finishes { display: flex; gap: 8px; }
+.finish-btn {
+  border: 1px solid var(--border);
+  background: none; color: var(--text2);
+  padding: 8px 14px;
+  font-family: var(--font-ui); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  border-radius: var(--r); cursor: pointer;
+  transition: all 0.2s;
+}
+.finish-btn:hover { border-color: var(--gold-dim); color: var(--text); }
+.finish-btn.selected { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+.modal-price-row {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin: 28px 0 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.modal-price-total {
+  font-family: var(--font-display);
+  font-size: 48px; font-weight: 600;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.modal-price-note { font-size: 12px; color: var(--text3); margin-top: 4px; }
+
+.modal-add-btn {
+  width: 100%;
+  background: var(--gold);
+  color: var(--bg);
+  border: none; cursor: pointer;
+  padding: 16px;
+  font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  border-radius: var(--r);
+  transition: all var(--transition);
+}
+.modal-add-btn:hover { background: var(--gold-light); }
+
+.modal-info {
+  display: flex; gap: 20px; margin-top: 16px;
+  flex-wrap: wrap;
+}
+.modal-info-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--text3);
+}
+
+/* ══ CART DRAWER ══ */
+.cart-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: 420px; z-index: 300;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.cart-drawer.open { transform: translateX(0); }
+
+.cart-backdrop {
+  position: fixed; inset: 0; z-index: 299;
+  background: rgba(0,0,0,0.6);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.cart-backdrop.open { opacity: 1; pointer-events: all; }
+
+.cart-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--border);
+}
+.cart-header-title {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 300;
+  color: var(--cream);
+}
+.cart-close {
+  background: none; border: none; color: var(--text2);
+  cursor: pointer; font-size: 22px;
+  transition: color 0.2s;
+}
+.cart-close:hover { color: var(--gold); }
+
+.cart-items {
+  flex: 1; overflow-y: auto;
+  padding: 20px 28px;
+}
+.cart-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 200px; text-align: center;
+}
+.cart-empty-icon { font-size: 40px; margin-bottom: 16px; opacity: 0.4; }
+.cart-empty-text { font-family: var(--font-display); font-size: 20px; color: var(--text3); }
+
+.cart-item {
+  display: flex; gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.cart-item-thumb {
+  width: 72px; height: 72px;
+  border-radius: 4px;
+  background-size: cover; background-position: center;
+  flex-shrink: 0;
+}
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name {
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cart-item-detail {
+  font-family: var(--font-ui);
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text3);
+}
+.cart-item-price {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 600;
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+.cart-item-remove {
+  background: none; border: none;
+  color: var(--text3); cursor: pointer;
+  font-size: 16px; padding: 0 4px;
+  transition: color 0.2s; align-self: center;
+}
+.cart-item-remove:hover { color: var(--red); }
+
+.cart-footer {
+  padding: 24px 28px;
+  border-top: 1px solid var(--border);
+}
+.cart-subtotal {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px;
+}
+.cart-subtotal-label {
+  font-family: var(--font-ui);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text2);
+}
+.cart-subtotal-value {
+  font-family: var(--font-display);
+  font-size: 32px; font-weight: 600;
+  color: var(--gold-light);
+}
+.cart-note { font-size: 11px; color: var(--text3); margin-bottom: 20px; }
+.cart-checkout-btn {
+  width: 100%;
+  background: var(--gold);
+  color: var(--bg);
+  border: none; cursor: pointer;
+  padding: 16px;
+  font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  border-radius: var(--r);
+  margin-bottom: 10px;
+  transition: all var(--transition);
+}
+.cart-checkout-btn:hover { background: var(--gold-light); }
+
+/* ══ CHECKOUT MODAL ══ */
+.checkout-overlay {
+  position: fixed; inset: 0; z-index: 400;
+  background: rgba(10,9,8,0.95);
+  backdrop-filter: blur(16px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.checkout-overlay.open { opacity: 1; pointer-events: all; }
+.checkout-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 100%; max-width: 560px;
+  padding: 48px;
+  transform: translateY(20px);
+  transition: transform 0.3s;
+}
+.checkout-overlay.open .checkout-box { transform: translateY(0); }
+.checkout-title {
+  font-family: var(--font-display);
+  font-size: 40px; font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.checkout-subtitle { font-size: 14px; color: var(--text2); margin-bottom: 32px; }
+.checkout-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label {
+  font-family: var(--font-ui);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text2);
+}
+.form-input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 16px;
+  font-family: var(--font-body); font-size: 14px;
+  border-radius: var(--r);
+  transition: border-color var(--transition);
+  outline: none;
+}
+.form-input:focus { border-color: var(--gold); }
+.form-input::placeholder { color: var(--text3); }
+.checkout-divider {
+  border: none; border-top: 1px solid var(--border);
+  margin: 8px 0;
+}
+.checkout-order-summary {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  margin-bottom: 8px;
+}
+.checkout-order-item {
+  display: flex; justify-content: space-between;
+  font-size: 13px; padding: 4px 0;
+  color: var(--text2);
+}
+.checkout-order-item strong { color: var(--text); }
+.checkout-total {
+  display: flex; justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.checkout-total-label { font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text2); }
+.checkout-total-val { font-family: var(--font-display); font-size: 32px; font-weight: 600; color: var(--gold-light); }
+.checkout-actions { display: flex; gap: 12px; margin-top: 8px; }
+.checkout-back { flex: 0 0 auto; }
+.checkout-submit { flex: 1; }
+
+/* ══ SUCCESS ══ */
+.success-overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(10,9,8,0.98);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+.success-overlay.open { opacity: 1; pointer-events: all; }
+.success-box {
+  text-align: center; max-width: 480px; padding: 48px;
+}
+.success-icon {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.15);
+  border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 32px;
+  animation: successPop 0.5s ease;
+}
+@keyframes successPop { 0%{transform:scale(0.6); opacity:0} 70%{transform:scale(1.1)} 100%{transform:scale(1)} }
+.success-title {
+  font-family: var(--font-display);
+  font-size: 48px; font-weight: 300;
+  color: var(--cream); margin-bottom: 16px;
+}
+.success-subtitle { font-size: 15px; color: var(--text2); line-height: 1.7; margin-bottom: 32px; }
+
+/* ══ TOAST ══ */
+.toast {
+  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(16px);
+  background: var(--surface2);
+  border: 1px solid var(--gold-dim);
+  color: var(--cream);
+  padding: 14px 28px;
+  border-radius: 100px;
+  font-family: var(--font-ui); font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+  z-index: 600;
+  opacity: 0;
+  transition: all 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ══ FOOTER ══ */
+footer {
+  padding: 60px 48px 40px;
+  border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+.footer-brand .nav-logo { font-size: 26px; display: block; margin-bottom: 16px; }
+.footer-desc { font-size: 13px; color: var(--text3); line-height: 1.7; margin-bottom: 20px; }
+.footer-col-title {
+  font-family: var(--font-ui);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a {
+  font-size: 13px; color: var(--text3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  padding: 24px 48px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy { font-size: 12px; color: var(--text3); }
+.footer-social { display: flex; gap: 16px; }
+.footer-social a {
+  font-family: var(--font-ui); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text3); text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-social a:hover { color: var(--gold); }
+
+/* ══ ANIMATIONS ══ */
+.fade-in {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  #hero { grid-template-columns: 1fr; }
+  .hero-right { height: 350px; }
+  .hero-left { padding: 60px 24px; }
+  #prints, #presets, #licensing { padding: 60px 24px; }
+  .presets-grid, .licensing-grid { grid-template-columns: 1fr 1fr; }
+  #about { grid-template-columns: 1fr; padding: 60px 24px; }
+  footer { grid-template-columns: 1fr 1fr; padding: 48px 24px 32px; }
+  .footer-bottom { padding: 20px 24px; flex-direction: column; gap: 12px; }
+  .cart-drawer { width: 100%; }
+  .modal { grid-template-columns: 1fr; }
+  .modal-img { min-height: 280px; }
+  .prints-grid { grid-template-columns: 1fr 1fr; }
+  .print-card.wide { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .prints-grid { grid-template-columns: 1fr; }
+  .print-card.wide { grid-column: span 1; }
+  .presets-grid, .licensing-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+  .checkout-box { padding: 32px 20px; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-cta { flex-direction: column; }
+  .btn-primary, .btn-outline { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Davidson <span>Luna</span></a>
+  <ul class="nav-links">
+    <li><a href="#prints" class="nav-link">Prints</a></li>
+    <li><a href="#presets" class="nav-link">Presets</a></li>
+    <li><a href="#licensing" class="nav-link">Licenciamento</a></li>
+    <li><a href="#about" class="nav-link">Sobre</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="toggleCart()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Carrinho
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left fade-in" id="heroLeft">
+    <div class="hero-tag">São Paulo, Brasil</div>
+    <h1 class="hero-title">
+      <em>Fotografias</em><br>
+      <strong>que o mundo</strong><br>
+      já escolheu
+    </h1>
+    <p class="hero-desc">Prints de arte de alta qualidade, presets exclusivos e licenciamento comercial. Imagens com mais de 31 milhões de visualizações no mundo.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">31M+</div>
+        <div class="stat-label">Visualizações</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">400K</div>
+        <div class="stat-label">Downloads</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">86</div>
+        <div class="stat-label">Fotos</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#prints" class="btn-primary">Ver Coleção</a>
+      <a href="#licensing" class="btn-outline">Licenciar Imagens</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-mosaic">
+      <div class="hero-mosaic-img tall" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80')"></div>
+      <div class="hero-mosaic-img" style="background-image: url('https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?w=600&q=80')"></div>
+      <div class="hero-mosaic-img" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80')"></div>
+      <div class="hero-mosaic-img" style="background-image: url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&q=80')"></div>
+      <div class="hero-mosaic-img" style="background-image: url('https://images.unsplash.com/photo-1493946740644-2d8a1f1a6aff?w=600&q=80')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+  </div>
+</section>
+
+<!-- PRINTS -->
+<section id="prints">
+  <div class="section-header fade-in">
+    <div class="section-tag">Impressões de Arte</div>
+    <h2 class="section-title">Cada foto,<br><em>uma história na sua parede</em></h2>
+    <p class="section-desc">Impressas em papel Hahnemühle Fine Art 310g ou metal alumínio. Acabamento museum-quality com garantia de 100 anos.</p>
+  </div>
+
+  <div class="prints-filter fade-in">
+    <button class="filter-btn active" onclick="filterPrints('all', this)">Todos</button>
+    <button class="filter-btn" onclick="filterPrints('urban', this)">Urbano</button>
+    <button class="filter-btn" onclick="filterPrints('abstract', this)">Abstrato</button>
+    <button class="filter-btn" onclick="filterPrints('people', this)">Pessoas</button>
+    <button class="filter-btn" onclick="filterPrints('lifestyle', this)">Lifestyle</button>
+  </div>
+
+  <div class="prints-grid" id="printsGrid"></div>
+</section>
+
+<!-- PRESETS -->
+<section id="presets">
+  <div class="section-header fade-in">
+    <div class="section-tag">Presets Lightroom</div>
+    <h2 class="section-title">O <em>estilo</em> nas<br>suas mãos</h2>
+    <p class="section-desc">Os mesmos looks das imagens que geraram 31M+ de views. Compatível com Lightroom Classic, Mobile e Camera Raw.</p>
+  </div>
+  <div class="presets-grid fade-in" id="presetsGrid"></div>
+</section>
+
+<!-- LICENSING -->
+<section style="padding: 80px 0; background: var(--bg2); border-top: 1px solid var(--border);">
+  <div id="licensing" style="max-width: 1200px; margin: 0 auto; padding: 0 48px;">
+    <div class="section-header fade-in" style="padding: 0 0 48px;">
+      <div class="section-tag">Licenciamento Comercial</div>
+      <h2 class="section-title">Use meu trabalho<br><em>no seu projeto</em></h2>
+      <p class="section-desc">Licenças claras, entrega imediata. Milhares de marcas já usam imagens como estas — agora com os créditos certos.</p>
+    </div>
+    <div class="licensing-grid fade-in" id="licensingGrid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section style="background: var(--bg2); border-top: 1px solid var(--border);">
+<div id="about" class="fade-in">
+  <div class="about-img-wrap">
+    <div class="about-img" style="background-image: url('https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80')"></div>
+    <div class="about-img-accent"></div>
+    <div class="about-stats-float">
+      <div class="stat-num" style="font-size:28px">2016–2026</div>
+      <div class="stat-label">10 anos fotografando</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="hero-tag" style="justify-content: flex-start;">Sobre o fotógrafo</div>
+    <h2 class="about-title">Davidson <em>Luna</em></h2>
+    <p class="about-text">Fotógrafo urbano e documental baseado em São Paulo. Nos últimos 10 anos venho documentando a cidade, suas pessoas, sua luz e suas contradições através de uma câmera.</p>
+    <p class="about-text">Minhas imagens já foram usadas em campanhas globais, publicações e projetos criativos em mais de 80 países. Acredito que a fotografia autentica é aquela que captura o que o olho quase não vê.</p>
+    <div class="hero-stats" style="margin-bottom:32px">
+      <div class="stat-item"><div class="stat-num">80+</div><div class="stat-label">Países</div></div>
+      <div class="stat-item"><div class="stat-num">14M</div><div class="stat-label">Views (1 foto)</div></div>
+      <div class="stat-item"><div class="stat-num">213K</div><div class="stat-label">Downloads (1 foto)</div></div>
+    </div>
+    <a href="#licensing" class="btn-primary">Trabalhe Comigo</a>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo">Davidson <span>Luna</span></a>
+    <p class="footer-desc">Fotógrafo urbano e documental baseado em São Paulo, Brasil. Prints, presets e licenciamento comercial disponíveis.</p>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Unsplash</a>
+      <a href="#">Behance</a>
+    </div>
+  </div>
+  <div>
+    <div class="footer-col-title">Loja</div>
+    <ul class="footer-links">
+      <li><a href="#prints">Prints de Arte</a></li>
+      <li><a href="#presets">Presets Lightroom</a></li>
+      <li><a href="#licensing">Licenciamento</a></li>
+      <li><a href="#">Pacotes Corporativos</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Informações</div>
+    <ul class="footer-links">
+      <li><a href="#">Política de Envio</a></li>
+      <li><a href="#">Trocas e Devoluções</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Termos de Licença</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Contato</div>
+    <ul class="footer-links">
+      <li><a href="#">contato@davidsonluna.com</a></li>
+      <li><a href="#">Encomendas Especiais</a></li>
+      <li><a href="#">Workshops</a></li>
+      <li><a href="#">Parcerias</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy">© 2026 Davidson Luna Photography. Todos os direitos reservados.</span>
+  <div class="footer-social">
+    <a href="#">Política de Privacidade</a>
+    <a href="#">Termos de Uso</a>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-img" id="modalImg">
+      <div class="modal-img-count" id="modalDots"></div>
+    </div>
+    <div class="modal-body">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-tag" id="modalTag"></div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-subtitle" id="modalSubtitle"></div>
+      <div id="modalSizeSection">
+        <div class="modal-sizes-label">Escolha o Tamanho</div>
+        <div class="modal-sizes-grid" id="modalSizes"></div>
+        <div class="modal-finish-label">Acabamento</div>
+        <div class="finishes" id="modalFinishes"></div>
+      </div>
+      <div class="modal-price-row">
+        <div>
+          <div class="modal-price-total" id="modalPrice"></div>
+          <div class="modal-price-note" id="modalPriceNote"></div>
+        </div>
+        <div style="font-size:12px;color:var(--text3);text-align:right">
+          <div id="modalDelivery"></div>
+        </div>
+      </div>
+      <button class="modal-add-btn" id="modalAddBtn" onclick="addFromModal()">Adicionar ao Carrinho</button>
+      <div class="modal-info">
+        <div class="modal-info-item">🖨 Impressão fine art</div>
+        <div class="modal-info-item">🌍 Envio mundial</div>
+        <div class="modal-info-item">✅ Satisfação garantida</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-backdrop" id="cartBackdrop" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <div>
+      <div class="cart-header-title">Seu Carrinho</div>
+    </div>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-subtotal">
+      <span class="cart-subtotal-label">Subtotal</span>
+      <span class="cart-subtotal-value" id="cartTotal">$0</span>
+    </div>
+    <div class="cart-note">Envio calculado no checkout. Impostos não incluídos.</div>
+    <button class="cart-checkout-btn" onclick="openCheckout()">Finalizar Compra →</button>
+    <button class="btn-outline" style="width:100%;text-align:center;" onclick="toggleCart()">Continuar Comprando</button>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="checkout-overlay" id="checkoutOverlay">
+  <div class="checkout-box">
+    <h2 class="checkout-title">Finalizar <em style="font-style:italic;color:var(--gold-light)">Compra</em></h2>
+    <p class="checkout-subtitle">Complete os dados abaixo para concluir seu pedido.</p>
+    <div class="checkout-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nome</label>
+          <input type="text" class="form-input" placeholder="Seu nome" id="checkName">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sobrenome</label>
+          <input type="text" class="form-input" placeholder="Sobrenome" id="checkLastname">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">E-mail</label>
+        <input type="email" class="form-input" placeholder="seu@email.com" id="checkEmail">
+      </div>
+      <div class="form-group">
+        <label class="form-label">País</label>
+        <input type="text" class="form-input" placeholder="Brasil" id="checkCountry">
+      </div>
+      <hr class="checkout-divider">
+      <div class="checkout-order-summary" id="checkoutSummary"></div>
+      <div class="checkout-total">
+        <span class="checkout-total-label">Total</span>
+        <span class="checkout-total-val" id="checkoutTotal"></span>
+      </div>
+      <div class="checkout-actions">
+        <button class="btn-outline checkout-back" onclick="closeCheckout()">← Voltar</button>
+        <button class="btn-primary checkout-submit" onclick="completeOrder()">Confirmar Pedido →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">✓</div>
+    <h2 class="success-title">Pedido <em style="font-style:italic;color:var(--gold-light)">Confirmado!</em></h2>
+    <p class="success-subtitle">Obrigado pela sua compra. Você receberá um e-mail de confirmação em breve com todos os detalhes do seu pedido.</p>
+    <button class="btn-primary" onclick="closeSuccess()" style="margin: 0 auto; display: block;">Continuar Comprando</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+
+const PRINTS = [
+  {
+    id: 'p1',
+    title: 'Wine Corks',
+    subtitle: 'São Paulo, 2020',
+    category: 'lifestyle',
+    badge: '+ Popular',
+    image: 'https://images.unsplash.com/photo-1548516173-3cabfa4607e9?w=800&q=85',
+    images: ['https://images.unsplash.com/photo-1548516173-3cabfa4607e9?w=800&q=85'],
+    basePrice: 79,
+    tag: 'Print de Arte',
+    cardClass: '',
+    desc: 'Macro de rolhas de vinho com textura e profundidade únicas. A foto mais baixada do portfólio, com mais de 213 mil downloads globais.',
+    sizes: [
+      { name: 'Small', dim: '30×40 cm', price: 79 },
+      { name: 'Medium', dim: '50×70 cm', price: 129 },
+      { name: 'Large', dim: '60×90 cm', price: 189 },
+    ],
+    finishes: ['Papel Fine Art', 'Canvas', 'Metal Alumínio'],
+    delivery: 'Envio em 5–7 dias úteis'
+  },
+  {
+    id: 'p2',
+    title: 'Candle Bokeh',
+    subtitle: 'Estúdio, 2016',
+    category: 'abstract',
+    badge: '14M Views',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=85',
+    images: ['https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=85'],
+    basePrice: 89,
+    tag: 'Print de Arte',
+    cardClass: 'portrait',
+    desc: 'Vela com bokeh colorido em fundo preto. Atmosfera única e impactante. 14 milhões de visualizações no Unsplash.',
+    sizes: [
+      { name: 'Small', dim: '30×40 cm', price: 89 },
+      { name: 'Medium', dim: '50×70 cm', price: 139 },
+      { name: 'Large', dim: '60×90 cm', price: 199 },
+    ],
+    finishes: ['Papel Fine Art', 'Canvas', 'Metal Alumínio'],
+    delivery: 'Envio em 5–7 dias úteis'
+  },
+  {
+    id: 'p3',
+    title: 'São Paulo Skyline',
+    subtitle: 'Centro, 2017',
+    category: 'urban',
+    badge: '3.2M Views',
+    image: 'https://images.unsplash.com/photo-1576502200916-3808e07386a5?w=1200&q=85',
+    images: ['https://images.unsplash.com/photo-1576502200916-3808e07386a5?w=1200&q=85'],
+    basePrice: 99,
+    tag: 'Print Panorâmico',
+    cardClass: 'wide',
+    desc: 'Skyline do centro de São Paulo com a Igreja da Consolidação. Vista panorâmica que captura a alma da cidade.',
+    sizes: [
+      { name: 'Standard', dim: '70×35 cm', price: 99 },
+      { name: 'Grande', dim: '100×50 cm', price: 169 },
+      { name: 'XL', dim: '140×70 cm', price: 249 },
+    ],
+    finishes: ['Papel Fine Art', 'Canvas', 'Metal Alumínio'],
+    delivery: 'Envio em 7–10 dias úteis'
+  },
+  {
+    id: 'p4',
+    title: 'Feira de Frutas',
+    subtitle: 'Mercado Municipal, 2017',
+    category: 'urban',
+    badge: null,
+    image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=85',
+    images: ['https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=85'],
+    basePrice: 79,
+    tag: 'Print de Arte',
+    cardClass: '',
+    desc: 'Homem em frente a uma exuberante banca de frutas coloridas. Uma celebração da cultura e cor brasileira.',
+    sizes: [
+      { name: 'Small', dim: '30×40 cm', price: 79 },
+      { name: 'Medium', dim: '50×70 cm', price: 129 },
+      { name: 'Large', dim: '60×90 cm', price: 189 },
+    ],
+    finishes: ['Papel Fine Art', 'Canvas', 'Metal Alumínio'],
+    delivery: 'Envio em 5–7 dias úteis'
+  },
+  {
+    id: 'p5',
+    title: 'Criança na Areia',
+    subtitle: 'Praia, 2017',
+    category: 'people',
+    badge: '2.9M Views',
+    image: 'https://images.unsplash.com/photo-1540479859555-17af45c78602?w=800&q=85',
+    images: ['https://images.unsplash.com/photo-1540479859555-17af45c78602?w=800&q=85'],
+    basePrice: 79,
+    tag: 'Print de Arte',
+    cardClass: '',
+    desc: 'Criança explorando a areia da praia. Infância e curiosidade capturadas em luz dourada.',
+    sizes: [
+      { name: 'Small', dim: '30×40 cm', price: 79 },
+      { name: 'Medium', dim: '50×70 cm', price: 129 },
+      { name: 'Large', dim: '60×90 cm', price: 189 },
+    ],
+    finishes: ['Papel Fine Art', 'Canvas'],
+    delivery: 'Envio em 5–7 dias úteis'
+  },
+  {
+    id: 'p6',
+    title: 'Viva La Vida',
+    subtitle: 'São Paulo, 2018',
+    category: 'urban',
+    badge: null,
+    image: 'https://images.unsplash.com/photo-1534430480872-3498386e7856?w=800&q=85',
+    images: ['https://images.unsplash.com/photo-1534430480872-3498386e7856?w=800&q=85'],
+    basePrice: 89,
+    tag: 'Print Noturno',
+    cardClass: 'portrait',
+    desc: 'Letreiro "Viva La Vida" iluminado na noite paulistana. Neón, sombras e a poesia da cidade que nunca dorme.',
+    sizes: [
+      { name: 'Small', dim: '30×40 cm', price: 89 },
+      { name: 'Medium', dim: '50×70 cm', price: 139 },
+      { name: 'Large', dim: '60×90 cm', price: 199 },
+    ],
+    finishes: ['Papel Fine Art', 'Canvas', 'Metal Alumínio'],
+    delivery: 'Envio em 5–7 dias úteis'
+  },
+];
+
+const PRESETS = [
+  {
+    id: 'pr1',
+    name: 'Urban Warm',
+    desc: 'Tons quentes e dourados. Criado para cenas urbanas, arquitetura e ruas ao entardecer. O look mais pedido do portfólio.',
+    tags: ['Urbano', 'Cálido', 'Lightroom'],
+    price: 39,
+    priceNote: '12 presets inclusos',
+    featured: true,
+    images: [
+      'https://images.unsplash.com/photo-1576502200916-3808e07386a5?w=400&q=80',
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80',
+    ]
+  },
+  {
+    id: 'pr2',
+    name: 'Dark & Moody',
+    desc: 'Contraste dramático, sombras profundas e cores dessaturadas. Perfeito para retratos, cenas noturnas e fotografia documental.',
+    tags: ['Retrato', 'Dramático', 'Noite'],
+    price: 39,
+    priceNote: '10 presets inclusos',
+    featured: false,
+    images: [
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80',
+      'https://images.unsplash.com/photo-1534430480872-3498386e7856?w=400&q=80',
+    ]
+  },
+  {
+    id: 'pr3',
+    name: 'Natural Life',
+    desc: 'Cores suaves, pele natural e luz difusa. Inspirado em fotografia de viagem, família e momentos cotidianos.',
+    tags: ['Natural', 'Viagem', 'Lifestyle'],
+    price: 39,
+    priceNote: '10 presets inclusos',
+    featured: false,
+    images: [
+      'https://images.unsplash.com/photo-1540479859555-17af45c78602?w=400&q=80',
+      'https://images.unsplash.com/photo-1548516173-3cabfa4607e9?w=400&q=80',
+    ]
+  },
+  {
+    id: 'pr4',
+    name: 'Complete Bundle',
+    desc: 'Todos os 3 packs juntos com desconto. 32 presets + guia de edição em PDF + acesso a futuras atualizações.',
+    tags: ['Bundle', '32 Presets', 'PDF Incluso'],
+    price: 89,
+    priceNote: 'Economize $28',
+    featured: true,
+    images: [
+      'https://images.unsplash.com/photo-1576502200916-3808e07386a5?w=400&q=80',
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80',
+      'https://images.unsplash.com/photo-1540479859555-17af45c78602?w=400&q=80',
+    ]
+  },
+];
+
+const LICENSES = [
+  {
+    id: 'l1',
+    icon: '📰',
+    name: 'Editorial',
+    use: 'Blog · Mídia · Notícias',
+    price: 149,
+    priceNote: 'por imagem',
+    popular: false,
+    features: ['Uso online ilimitado', 'Publicações digitais', 'Redes sociais', 'Sem uso comercial', 'Crédito obrigatório', 'Licença de 2 anos'],
+  },
+  {
+    id: 'l2',
+    icon: '💼',
+    name: 'Comercial',
+    use: 'Sites · Produtos · Publicidade',
+    price: 449,
+    priceNote: 'por imagem',
+    popular: true,
+    features: ['Uso comercial completo', 'Materiais impressos', 'Campanhas digitais', 'Múltiplas plataformas', 'Sem crédito obrigatório', 'Licença perpétua'],
+  },
+  {
+    id: 'l3',
+    icon: '⭐',
+    name: 'Exclusiva',
+    use: 'Campanhas · Branding · OOH',
+    price: 1490,
+    priceNote: 'por imagem',
+    popular: false,
+    features: ['Exclusividade total', 'Mídia Out of Home', 'Embalagens e produtos', 'Campanhas nacionais', 'Uso em TV e vídeo', 'Licença perpétua exclusiva'],
+  },
+];
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let cart = [];
+let activeModal = null;
+let selectedSize = 0;
+let selectedFinish = 0;
+
+// ═══════════════════════════════════════════════
+// RENDER FUNCTIONS
+// ═══════════════════════════════════════════════
+
+function renderPrints(filter = 'all') {
+  const grid = document.getElementById('printsGrid');
+  const items = filter === 'all' ? PRINTS : PRINTS.filter(p => p.category === filter);
+  grid.innerHTML = items.map(p => `
+    <div class="print-card ${p.cardClass}" onclick="openModal('${p.id}')" data-category="${p.category}">
+      <div class="print-card-img placeholder" style="background-image:url('${p.image}')"></div>
+      ${p.badge ? `<div class="print-card-badge">${p.badge}</div>` : ''}
+      <div class="print-card-overlay">
+        <div class="print-card-title">${p.title}</div>
+        <div class="print-card-meta">${p.subtitle} · ${p.tag}</div>
+        <div class="print-card-price">A partir de <span>USD </span>$${p.basePrice}</div>
+        <div class="print-card-actions">
+          <button class="btn-sm btn-sm-gold" onclick="event.stopPropagation();openModal('${p.id}')">Ver Detalhes</button>
+          <button class="btn-sm btn-sm-ghost" onclick="event.stopPropagation();quickAdd('${p.id}')">+ Carrinho</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPresets() {
+  const grid = document.getElementById('presetsGrid');
+  grid.innerHTML = PRESETS.map(p => `
+    <div class="preset-card ${p.featured ? 'featured' : ''}">
+      ${p.featured ? '<div class="preset-featured-badge">Destaque</div>' : ''}
+      <div class="preset-preview">
+        ${p.images.map(img => `<div class="preset-img" style="background-image:url('${img}')"></div>`).join('')}
+        ${p.images.length < 4 ? p.images.slice(0,4-p.images.length).map((img,i) => `<div class="preset-img" style="background-image:url('${p.images[0]}'); filter:hue-rotate(${i*40}deg)"></div>`).join('') : ''}
+      </div>
+      <div class="preset-body">
+        <div class="preset-name">${p.name}</div>
+        <div class="preset-desc">${p.desc}</div>
+        <div class="preset-tags">${p.tags.map(t => `<span class="preset-tag">${t}</span>`).join('')}</div>
+        <div class="preset-footer">
+          <div>
+            <div class="preset-price">$${p.price}</div>
+            <div class="preset-price-note">${p.priceNote}</div>
+          </div>
+          <button class="btn-sm btn-sm-gold" onclick="addPresetToCart('${p.id}')">Comprar</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderLicenses() {
+  const grid = document.getElementById('licensingGrid');
+  grid.innerHTML = LICENSES.map(l => `
+    <div class="license-card ${l.popular ? 'popular' : ''}">
+      ${l.popular ? '<div class="license-popular-badge">Mais Escolhido</div>' : ''}
+      <div class="license-icon">${l.icon}</div>
+      <div class="license-name">${l.name}</div>
+      <div class="license-use">${l.use}</div>
+      <div class="license-price">$${l.price.toLocaleString()}</div>
+      <div class="license-price-note">${l.priceNote}</div>
+      <ul class="license-features">
+        ${l.features.map(f => `<li>${f}</li>`).join('')}
+      </ul>
+      <button class="btn-sm btn-sm-gold" style="width:100%;padding:12px" onclick="addLicenseToCart('${l.id}')">Solicitar Licença</button>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════
+// FILTER
+// ═══════════════════════════════════════════════
+function filterPrints(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPrints(cat);
+}
+
+// ═══════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════
+function openModal(id) {
+  const item = PRINTS.find(p => p.id === id);
+  if (!item) return;
+  activeModal = item;
+  selectedSize = 0;
+  selectedFinish = 0;
+
+  document.getElementById('modalTag').textContent = item.tag;
+  document.getElementById('modalTitle').textContent = item.title;
+  document.getElementById('modalSubtitle').textContent = item.subtitle + ' — ' + item.desc;
+  document.getElementById('modalImg').style.backgroundImage = `url('${item.image}')`;
+  document.getElementById('modalDelivery').textContent = item.delivery;
+
+  // Sizes
+  const sizesEl = document.getElementById('modalSizes');
+  sizesEl.innerHTML = item.sizes.map((s, i) => `
+    <div class="size-option ${i===0?'selected':''}" onclick="selectSize(${i})">
+      <span class="size-name">${s.name}</span>
+      <div class="size-dim">${s.dim}</div>
+      <div class="size-price">$${s.price}</div>
+    </div>
+  `).join('');
+
+  // Finishes
+  const finishesEl = document.getElementById('modalFinishes');
+  finishesEl.innerHTML = item.finishes.map((f, i) => `
+    <button class="finish-btn ${i===0?'selected':''}" onclick="selectFinish(${i}, this)">${f}</button>
+  `).join('');
+
+  updateModalPrice();
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function selectSize(i) {
+  selectedSize = i;
+  document.querySelectorAll('.size-option').forEach((el, idx) => {
+    el.classList.toggle('selected', idx === i);
+  });
+  updateModalPrice();
+}
+
+function selectFinish(i, btn) {
+  selectedFinish = i;
+  document.querySelectorAll('.finish-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function updateModalPrice() {
+  if (!activeModal) return;
+  const size = activeModal.sizes[selectedSize];
+  document.getElementById('modalPrice').textContent = '$' + size.price;
+  document.getElementById('modalPriceNote').textContent = size.dim + ' · ' + activeModal.finishes[selectedFinish] || activeModal.finishes[0];
+}
+
+function closeModal() {
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target.id === 'productModal') closeModal();
+}
+
+function addFromModal() {
+  if (!activeModal) return;
+  const size = activeModal.sizes[selectedSize];
+  const finish = activeModal.finishes[selectedFinish] || activeModal.finishes[0];
+  addToCart({
+    id: activeModal.id + '_' + selectedSize,
+    name: activeModal.title,
+    detail: size.name + ' · ' + size.dim + ' · ' + finish,
+    price: size.price,
+    image: activeModal.image,
+    type: 'print'
+  });
+  closeModal();
+}
+
+function quickAdd(id) {
+  const item = PRINTS.find(p => p.id === id);
+  if (!item) return;
+  addToCart({
+    id: item.id + '_0',
+    name: item.title,
+    detail: item.sizes[0].name + ' · ' + item.sizes[0].dim,
+    price: item.sizes[0].price,
+    image: item.image,
+    type: 'print'
+  });
+}
+
+function addPresetToCart(id) {
+  const item = PRESETS.find(p => p.id === id);
+  if (!item) return;
+  addToCart({
+    id: 'preset_' + item.id,
+    name: item.name + ' Presets',
+    detail: item.priceNote + ' · Download Digital',
+    price: item.price,
+    image: item.images[0],
+    type: 'preset'
+  });
+}
+
+function addLicenseToCart(id) {
+  const item = LICENSES.find(l => l.id === id);
+  if (!item) return;
+  addToCart({
+    id: 'license_' + item.id,
+    name: 'Licença ' + item.name,
+    detail: item.use + ' · ' + item.priceNote,
+    price: item.price,
+    image: 'https://images.unsplash.com/photo-1548516173-3cabfa4607e9?w=300&q=80',
+    type: 'license'
+  });
+}
+
+// ═══════════════════════════════════════════════
+// CART
+// ═══════════════════════════════════════════════
+function addToCart(item) {
+  const exists = cart.find(c => c.id === item.id);
+  if (exists) {
+    showToast('Item já está no carrinho');
+    return;
+  }
+  cart.push(item);
+  updateCartUI();
+  showToast(`"${item.name}" adicionado ao carrinho`);
+  const count = document.getElementById('cartCount');
+  count.classList.remove('bump');
+  void count.offsetWidth;
+  count.classList.add('bump');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, i) => s + i.price, 0);
+  document.getElementById('cartCount').textContent = cart.length;
+  document.getElementById('cartTotal').textContent = '$' + total.toLocaleString();
+
+  const itemsEl = document.getElementById('cartItems');
+  if (cart.length === 0) {
+    itemsEl.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <div class="cart-empty-text">Seu carrinho está vazio</div>
+      </div>`;
+  } else {
+    itemsEl.innerHTML = cart.map(i => `
+      <div class="cart-item">
+        <div class="cart-item-thumb" style="background-image:url('${i.image}')"></div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${i.name}</div>
+          <div class="cart-item-detail">${i.detail}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+          <div class="cart-item-price">$${i.price}</div>
+          <button class="cart-item-remove" onclick="removeFromCart('${i.id}')">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function toggleCart() {
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('cartBackdrop').classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════════
+// CHECKOUT
+// ═══════════════════════════════════════════════
+function openCheckout() {
+  if (cart.length === 0) { showToast('Adicione itens ao carrinho primeiro'); return; }
+  toggleCart();
+  const total = cart.reduce((s, i) => s + i.price, 0);
+  const summaryEl = document.getElementById('checkoutSummary');
+  summaryEl.innerHTML = cart.map(i => `
+    <div class="checkout-order-item">
+      <span>${i.name} <span style="color:var(--text3)">— ${i.detail}</span></span>
+      <strong>$${i.price}</strong>
+    </div>
+  `).join('');
+  document.getElementById('checkoutTotal').textContent = '$' + total.toLocaleString();
+  document.getElementById('checkoutOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCheckout() {
+  document.getElementById('checkoutOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function completeOrder() {
+  const name = document.getElementById('checkName').value;
+  const email = document.getElementById('checkEmail').value;
+  if (!name || !email) { showToast('Por favor, preencha nome e e-mail'); return; }
+  closeCheckout();
+  cart = [];
+  updateCartUI();
+  document.getElementById('successOverlay').classList.add('open');
+}
+
+function closeSuccess() {
+  document.getElementById('successOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ═══════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ═══════════════════════════════════════════════
+// SCROLL & ANIMATIONS
+// ═══════════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  document.querySelectorAll('.fade-in').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 60) {
+      el.classList.add('visible');
+    }
+  });
+});
+
+// Nav link highlight
+window.addEventListener('scroll', () => {
+  const sections = ['prints', 'presets', 'licensing', 'about'];
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) current = id;
+  });
+  document.querySelectorAll('.nav-link').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderPrints();
+  renderPresets();
+  renderLicenses();
+  updateCartUI();
+
+  // Initial fade-in for hero
+  setTimeout(() => {
+    document.getElementById('heroLeft').classList.add('visible');
+  }, 100);
+
+  // Trigger fade-ins for visible elements
+  setTimeout(() => {
+    document.querySelectorAll('.fade-in').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('visible');
+      }
+    });
+  }, 200);
+});
+
+// Escape key close modals
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal();
+    closeCheckout();
+    if (document.getElementById('cartDrawer').classList.contains('open')) toggleCart();
+  }
+});
+</script>
+</body>
+</html>
